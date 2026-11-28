@@ -46,6 +46,19 @@ export interface GAItem {
   quantity?: number;
 }
 
+/** An item shown in a list. Prices aren't needed for list events. */
+export interface GAListItem {
+  item_id: string;
+  item_name: string;
+  /** Zero-based position in the list */
+  index: number;
+}
+
+export interface GAItemList {
+  item_list_id: string;
+  item_list_name: string;
+}
+
 interface GoogleAdsItem {
   google_business_vertical: string;
 }
@@ -96,6 +109,35 @@ export const gaViewItem = (currency: CurrencyCode, value: number, items: GAItem[
       })),
     });
   }
+};
+
+export const gaViewItemList = (itemList: GAItemList, items: GAListItem[]): void => {
+  // GA4 item list view event
+  gaEvent('view_item_list', {
+    send_to: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID, // eslint-disable-line camelcase
+    ...itemList,
+    items,
+  });
+
+  if (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID) {
+    // Google Ads dynamic remarketing event
+    gaEvent('view_item_list', {
+      send_to: process.env.NEXT_PUBLIC_GOOGLE_ADS_ID, // eslint-disable-line camelcase
+      items: items.map((item): GoogleAdsEducationItem => ({
+        id: item.item_id,
+        google_business_vertical: 'education', // eslint-disable-line camelcase
+      })),
+    });
+  }
+};
+
+export const gaSelectItem = (itemList: GAItemList, item: GAListItem): void => {
+  // GA4 item selection event (not used by Google Ads)
+  gaEvent('select_item', {
+    send_to: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID, // eslint-disable-line camelcase
+    ...itemList,
+    items: [ item ],
+  });
 };
 
 export const gaLead = (leadId: string, userData: GAUserData, courseCode?: CourseCode, googleAdsConversionLabel?: string): void => {
