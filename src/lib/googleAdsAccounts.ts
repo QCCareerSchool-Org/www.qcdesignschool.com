@@ -10,7 +10,7 @@ export interface GoogleAdsAccount {
 
 const accounts: GoogleAdsAccount[] = [
   { id: 'AW-1071836607', conversionLabels: { lead: '5nunCL-7PhC_24v_Aw', sale: 'dnxcCMKIuVkQv9uL_wM' } },
-  { id: 'AW-18609902542', conversionLabels: {} },
+  { id: 'AW-18609902542', conversionLabels: { lead: 'WRTcCPy9_sMdEM6n8qlF', sale: 'iajJCLu1_sMdEM6n8qlF' } },
 ];
 
 /** Google Ads accounts to send events to. Empty unless NEXT_PUBLIC_GOOGLE_ADS_ENABLED is 'true'. */
