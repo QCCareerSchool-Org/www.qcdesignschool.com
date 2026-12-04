@@ -11,7 +11,6 @@ import { links } from '../links';
 import { isUserValues } from '@/domain/userValues';
 import { inter, neueHaasDisplay, neueHaasText } from '@/fonts';
 import { getServerData } from '@/lib/getServerData';
-import { googleAdsAccounts } from '@/lib/googleAdsAccounts';
 import { decodeJwt } from '@/lib/jwt';
 import { siteUrl } from '@/lib/siteUrl';
 import { Provider } from '@/providers';
@@ -19,7 +18,7 @@ import { ActiveCampaign } from '@/scripts/activeCampaign';
 import { Bing } from '@/scripts/bing';
 import { ChatGPT } from '@/scripts/chatgpt';
 import { Facebook } from '@/scripts/facebook';
-import { GoogleAnalytics } from '@/scripts/googleAnalytics';
+import { GoogleTag } from '@/scripts/googleTag';
 import { OptInMonster } from '@/scripts/optInMonster';
 import { Pinterest } from '@/scripts/printerest';
 import { Tiktok } from '@/scripts/tiktok';
@@ -43,7 +42,7 @@ const RootLayout: FC<LayoutProps<'/'>> = async ({ children }) => {
   return (
     <html lang="en" className={`${neueHaasText.variable} ${neueHaasDisplay.variable} ${inter.variable} h-100`} data-scroll-behavior="smooth">
       <head>
-        {process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID && <GoogleAnalytics id={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID} adsIds={googleAdsAccounts.map(a => a.id)} userValues={userValues} />}
+        {process.env.NEXT_PUBLIC_GOOGLE_TAG_ID && <GoogleTag id={process.env.NEXT_PUBLIC_GOOGLE_TAG_ID} userValues={userValues} />}
         {process.env.NEXT_PUBLIC_FACEBOOK_ID && <Facebook id={process.env.NEXT_PUBLIC_FACEBOOK_ID} userValues={userValues} />}
         {process.env.TIKTOK_ID && <Tiktok id={process.env.TIKTOK_ID} />}
         {process.env.BING_ID && <Bing id={process.env.BING_ID} userValues={userValues} />}

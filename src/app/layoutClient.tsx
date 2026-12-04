@@ -5,10 +5,12 @@ import type { FC } from 'react';
 import { useEffect, useRef } from 'react';
 
 import { brevoPageview } from '@/lib/brevo';
+import { gaAdsHistoryPageView } from '@/lib/gtag';
 import { resetOptInMonster } from '@/lib/optInMonster';
 
 export const LayoutClient: FC = () => {
   const countRef = useRef(0);
+  const previousUrlRef = useRef<string>(undefined);
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -28,9 +30,11 @@ export const LayoutClient: FC = () => {
         brevoPageview(title, url, pathname);
 
         resetOptInMonster();
+        gaAdsHistoryPageView(previousUrlRef.current);
       }
     }
     countRef.current++;
+    previousUrlRef.current = window.location.href;
   }, [ pathname, searchParams ]);
 
   return null;
