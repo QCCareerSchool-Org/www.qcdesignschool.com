@@ -70,6 +70,12 @@ interface GoogleAdsEducationItem extends GoogleAdsItem {
   google_business_vertical: 'education';
 }
 
+/** Marks GA4 items as education so Google Ads can match them to the education data feed when GA4 shares events with it */
+const withEducationVertical = <T extends object>(item: T): T & GoogleAdsItem => ({
+  ...item,
+  google_business_vertical: 'education', // eslint-disable-line camelcase
+});
+
 /** Whether a telephone number is already in E.164 format (e.g., +16135551234) */
 export const isE164 = (telephoneNumber: string): boolean => /^\+[1-9]\d{6,14}$/u.test(telephoneNumber);
 
@@ -96,7 +102,7 @@ export const gaViewItem = (currency: CurrencyCode, value: number, items: GAItem[
     send_to: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID, // eslint-disable-line camelcase
     currency,
     value,
-    items,
+    items: items.map(withEducationVertical),
   });
 
   for (const account of googleAdsAccounts) {
@@ -117,7 +123,7 @@ export const gaViewItemList = (itemList: GAItemList, items: GAListItem[]): void 
   gaEvent('view_item_list', {
     send_to: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID, // eslint-disable-line camelcase
     ...itemList,
-    items,
+    items: items.map(withEducationVertical),
   });
 
   for (const account of googleAdsAccounts) {
@@ -137,7 +143,7 @@ export const gaSelectItem = (itemList: GAItemList, item: GAListItem): void => {
   gaEvent('select_item', {
     send_to: process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID, // eslint-disable-line camelcase
     ...itemList,
-    items: [ item ],
+    items: [ withEducationVertical(item) ],
   });
 };
 
@@ -201,16 +207,16 @@ export const gaSale = (enrollment: Enrollment): void => {
     currency: enrollment.currencyCode,
     tax: 0,
     shipping: 0,
-    items: enrollment.courses.map((c): GAItem => {
+    items: enrollment.courses.map(c => {
       const discount = Big(c.planDiscount).plus(c.discount);
-      return {
+      return withEducationVertical<GAItem>({
         item_id: c.code, // eslint-disable-line camelcase
         item_name: c.name, // eslint-disable-line camelcase
         affiliation: enrollment.school,
         price: parseFloat(Big(c.baseCost).minus(discount).toFixed(2)),
         discount: parseFloat(discount.toFixed(2)),
         quantity: 1,
-      };
+      });
     }),
   });
 
