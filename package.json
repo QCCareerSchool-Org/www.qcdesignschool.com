@@ -1,6 +1,6 @@
 {
   "name": "www.qcdesignschool.com",
-  "version": "1.2.234",
+  "version": "1.2.235",
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
