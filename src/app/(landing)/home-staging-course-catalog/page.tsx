@@ -22,6 +22,7 @@ import { DefaultStatsSection } from '@/components/statsSection/default';
 import { SupportSection } from '@/components/supportSection';
 import type { TestimonialId } from '@/components/testimonial/data';
 import { TestimonialWallSection } from '@/components/testimonialWallSection';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 
@@ -36,8 +37,7 @@ const testimonialIds: TestimonialId[] = [ 'TD-0001', 'TD-0011', 'TD-0016', 'TD-0
 const HomeStagingCourseCatalogPage: FC<PageProps<'/home-staging-course-catalog'>> = async props => {
   const { countryCode, provinceCode, date } = await getServerData(props.searchParams);
   const searchParams = await props.searchParams;
-  const gclid = getParam(searchParams.gclid);
-  const msclkid = getParam(searchParams.msclkid);
+  const { gclid, gbraid, wbraid, msclkid, sessionAttributes } = await getAdClick(props.searchParams);
   const utmSource = getParam(searchParams.utm_source);
   const utmMedium = getParam(searchParams.utm_medium);
   const utmCampaign = getParam(searchParams.utm_campaign);
@@ -64,7 +64,10 @@ const HomeStagingCourseCatalogPage: FC<PageProps<'/home-staging-course-catalog'>
                     requiredIds={[ 51n ]}
                     optionalIds={[ 37n ]}
                     gclid={gclid}
+                    gbraid={gbraid}
+                    wbraid={wbraid}
                     msclkid={msclkid}
+                    sessionAttributes={sessionAttributes}
                     utmSource={utmSource}
                     utmMedium={utmMedium}
                     utmCampaign={utmCampaign}
