@@ -10,7 +10,6 @@ import { LayoutClient } from './layoutClient';
 import { links } from '../links';
 import { isUserValues } from '@/domain/userValues';
 import { inter, neueHaasDisplay, neueHaasText } from '@/fonts';
-import { getServerData } from '@/lib/getServerData';
 import { decodeJwt } from '@/lib/jwt';
 import { siteUrl } from '@/lib/siteUrl';
 import { Provider } from '@/providers';
@@ -33,7 +32,6 @@ export const metadata: Metadata = {
 };
 
 const RootLayout: FC<LayoutProps<'/'>> = async ({ children }) => {
-  const { clientIp } = await getServerData();
   const jwt = (await cookies()).get('user')?.value;
   const result = jwt ? await decodeJwt(jwt) : undefined;
   const raw = result?.success ? result.value : undefined;
@@ -53,7 +51,7 @@ const RootLayout: FC<LayoutProps<'/'>> = async ({ children }) => {
         <FaviconMeta />
       </head>
       <body className="d-flex flex-column">
-        <Provider userValues={userValues} clientIp={clientIp}>
+        <Provider userValues={userValues}>
           {children}
         </Provider>
         <OptInMonster />

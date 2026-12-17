@@ -29,6 +29,7 @@ import { PromoSection } from '@/components/promoSection';
 import { DefaultStatsSection } from '@/components/statsSection/default';
 import type { TestimonialId } from '@/components/testimonial/data';
 import { TestimonialWallSection } from '@/components/testimonialWallSection';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 
@@ -44,8 +45,7 @@ const testimonialIds: TestimonialId[] = [ 'TD-0018', 'TD-0016', 'TD-0019', 'TD-0
 const LandscapeDesignCourseCatalogPage: FC<PageProps<'/landscape-design-course-catalog'>> = async props => {
   const { countryCode, date } = await getServerData(props.searchParams);
   const searchParams = await props.searchParams;
-  const gclid = getParam(searchParams.gclid);
-  const msclkid = getParam(searchParams.msclkid);
+  const { gclid, gbraid, wbraid, msclkid, sessionAttributes } = await getAdClick(props.searchParams);
   const utmSource = getParam(searchParams.utm_source);
   const utmMedium = getParam(searchParams.utm_medium);
   const utmCampaign = getParam(searchParams.utm_campaign);
@@ -73,7 +73,10 @@ const LandscapeDesignCourseCatalogPage: FC<PageProps<'/landscape-design-course-c
                     requiredIds={[ 54n ]}
                     optionalIds={[ 50n ]}
                     gclid={gclid}
+                    gbraid={gbraid}
+                    wbraid={wbraid}
                     msclkid={msclkid}
+                    sessionAttributes={sessionAttributes}
                     utmSource={utmSource}
                     utmMedium={utmMedium}
                     utmCampaign={utmCampaign}

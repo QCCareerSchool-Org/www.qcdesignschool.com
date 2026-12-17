@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Workspace/React/www.qcdesignschool.com/**)",
+      "PowerShell(npx tsc --noEmit -p . 2>&1 | Select-Object -Last 20; \"---LINT---\"; npx eslint src/proxy.ts src/domain/adClick.ts src/domain/sessionAttributes.ts src/lib/getAdClick.ts src/components/activeCampaignForm src/components/brevoForm src/providers src/app/layout.tsx \"src/app/\\(landing\\)\" __tests__/adClick.test.ts 2>&1 | Select-Object -Last 30; \"---TEST---\"; npx jest __tests__/adClick.test.ts 2>&1 | Select-Object -Last 40; git diff --stat)"
+    ]
+  }
+}

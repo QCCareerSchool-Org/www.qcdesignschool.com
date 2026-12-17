@@ -22,6 +22,7 @@ import { DefaultStatsSection } from '@/components/statsSection/default';
 import { SupportSection } from '@/components/supportSection';
 import type { TestimonialId } from '@/components/testimonial/data';
 import { TestimonialWallSection } from '@/components/testimonialWallSection';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 
@@ -38,8 +39,7 @@ const testimonialIds: TestimonialId[] = [ 'TD-0016', 'TD-0015', 'TD-0002', 'TD-0
 const ColorConsultantCourseCatalogPage: FC<PageProps<'/color-consultant-course-catalog'>> = async props => {
   const { countryCode, provinceCode, date } = await getServerData(props.searchParams);
   const searchParams = await props.searchParams;
-  const gclid = getParam(searchParams.gclid);
-  const msclkid = getParam(searchParams.msclkid);
+  const { gclid, gbraid, wbraid, msclkid, sessionAttributes } = await getAdClick(props.searchParams);
   const utmSource = getParam(searchParams.utm_source);
   const utmMedium = getParam(searchParams.utm_medium);
   const utmCampaign = getParam(searchParams.utm_campaign);
@@ -67,7 +67,10 @@ const ColorConsultantCourseCatalogPage: FC<PageProps<'/color-consultant-course-c
                     telephoneListId={50}
                     emailTemplateId={brevoEmailTemplateId}
                     gclid={gclid}
+                    gbraid={gbraid}
+                    wbraid={wbraid}
                     msclkid={msclkid}
+                    sessionAttributes={sessionAttributes}
                     utmSource={utmSource}
                     utmMedium={utmMedium}
                     utmCampaign={utmCampaign}
