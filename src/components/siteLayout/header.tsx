@@ -4,7 +4,8 @@ import styles from './header.module.css';
 import { MainNav } from './mainNav';
 import { PromoBanner } from './promoBanner';
 // import { CanadaHeader } from '../canadaHeader';
-import { november04, november16 } from '../../periods';
+import { december23 } from '../../periods';
+import { gbpCountry } from '@/domain/currency';
 
 interface Props {
   date: number;
@@ -21,22 +22,14 @@ export const Header: FC<Props> = props => {
   );
 };
 
-const InnerBanner: FC<Props> = ({ date }) => {
+const InnerBanner: FC<Props> = ({ date, countryCode }) => {
   // if (countryCode === 'CA') {
   //   return <CanadaHeader />;
   // }
-
-  if (november04.contains(date)) {
+  if (december23.contains(date)) {
     return (
-      <PromoBanner date={date} promotionPeriod={november04.toDTO()}>
-        <span className="d-none d-lg-inline">Black Friday Offer: </span>Get a 2nd Course FREE Today
-      </PromoBanner>
-    );
-  }
-  if (november16.contains(date)) {
-    return (
-      <PromoBanner date={date} promotionPeriod={november16.toDTO()}>
-        <span className="d-none d-lg-inline">Black Friday Offer: </span>Get a 2nd Course FREE Today
+      <PromoBanner date={date} promotionPeriod={december23.toDTO()}>
+        Start 2027 Strong With a FREE 2nd Course + {gbpCountry(countryCode) ? '£100' : '$100'} OFF
       </PromoBanner>
     );
   }
