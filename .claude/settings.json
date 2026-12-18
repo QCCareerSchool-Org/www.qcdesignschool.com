@@ -3,7 +3,8 @@
     "allow": [
       "Read(//c/Workspace/React/www.qcdesignschool.com/**)",
       "PowerShell(npx tsc --noEmit -p . 2>&1 | Select-Object -Last 20; \"---LINT---\"; npx eslint src/proxy.ts src/domain/adClick.ts src/domain/sessionAttributes.ts src/lib/getAdClick.ts src/components/activeCampaignForm src/components/brevoForm src/providers src/app/layout.tsx \"src/app/\\(landing\\)\" __tests__/adClick.test.ts 2>&1 | Select-Object -Last 30; \"---TEST---\"; npx jest __tests__/adClick.test.ts 2>&1 | Select-Object -Last 40; git diff --stat)",
-      "PowerShell(npx tsc --noEmit -p . 2>&1 | Select-Object -Last 20; \"---LINT---\"; npx eslint src/proxy.ts src/domain/adClick.ts src/lib/getAdClick.ts __tests__/adClick.test.ts 2>&1 | Select-Object -Last 30; \"---TEST---\"; npx jest 2>&1 | Select-Object -Last 45)"
+      "PowerShell(npx tsc --noEmit -p . 2>&1 | Select-Object -Last 20; \"---LINT---\"; npx eslint src/proxy.ts src/domain/adClick.ts src/lib/getAdClick.ts __tests__/adClick.test.ts 2>&1 | Select-Object -Last 30; \"---TEST---\"; npx jest 2>&1 | Select-Object -Last 45)",
+      "PowerShell(foreach \\($u in 'https://gtm-5kfqbg4t.fps.goog/metrics/healthy','https://gtm-5kfqbg4t.fps.goog/metrics/?id=GTM-5KFQBG4T','https://gtm-5kfqbg4t.fps.goog/metrics/?validate_geo=healthy'\\) { try { $r = Invoke-WebRequest $u -Headers @{ 'X-Forwarded-CountryRegion'='CA-ON' } -UseBasicParsing; \"$u -> $\\($r.StatusCode\\) $\\($r.Headers['Content-Type']\\) len=$\\($r.Content.Length\\) :: $\\($r.Content.Substring\\(0,[Math]::Min\\(80,$r.Content.Length\\)\\)\\)\" } catch { \"$u -> ERR $\\($_.Exception.Message\\)\" } })"
     ]
   }
 }
